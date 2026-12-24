@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "wtlp Tray",
+  "version": "0.1.0",
+  "identifier": "dev.wtlp.tray",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "wtlp",
+        "width": 640,
+        "height": 660,
+        "minWidth": 520,
+        "minHeight": 480,
+        "resizable": true
+      }
+    ]
+  },
+  "bundle": {
+    "icon": ["icons/icon.ico"]
+  }
+}

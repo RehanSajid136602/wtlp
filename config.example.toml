@@ -1,0 +1,53 @@
+# wtlp configuration — copy to C:\ProgramData\wtlp\config.toml
+# Values are applied to a dedicated cloned "wtlp Managed" Windows power plan
+# (stock Balanced is never silently overwritten).
+
+[general]
+# Low-battery threshold percentage (switches from `bat` to `low_battery`).
+low_battery_percent = 20
+# Debounce delay (milliseconds) to prevent flapping on rapid charger flicker.
+debounce_ms = 1500
+# Optional source power plan GUID to clone (defaults to stock Balanced).
+# base_scheme_guid = "381b4222-f694-41f0-9685-ff5bb260df2e"
+# Optional custom display name for the managed plan.
+managed_scheme_name = "wtlp Managed"
+# Optional built-in preset name (used as base when applying):
+# "battery-max" | "balanced-dev" | "quiet-docked" | "full-performance"
+# preset = "balanced-dev"
+
+[profiles.ac]
+# Processor Energy Performance Preference (0 = max perf, 100 = max efficiency)
+cpu_epp = 20
+cpu_min_percent = 5
+cpu_max_percent = 100
+# 0 = Disabled, 1 = Enabled, 2 = Aggressive, 3 = Efficient Enabled, 4 = Efficient Aggressive
+turbo_boost_mode = 2
+# 0 = Off, 1 = Moderate, 2 = Maximum
+pcie_aspm = 0
+usb_selective_suspend = false
+display_idle_seconds = 600
+sleep_idle_seconds = 1800
+# 0 = Max Performance, 1 = Low, 2 = Medium, 3 = Maximum Power Saving
+wifi_power_saving = 0
+
+[profiles.bat]
+cpu_epp = 70
+cpu_min_percent = 5
+cpu_max_percent = 85
+turbo_boost_mode = 3
+pcie_aspm = 2
+usb_selective_suspend = true
+display_idle_seconds = 180
+sleep_idle_seconds = 600
+wifi_power_saving = 2
+
+[profiles.low_battery]
+cpu_epp = 95
+cpu_min_percent = 5
+cpu_max_percent = 60
+turbo_boost_mode = 0
+pcie_aspm = 2
+usb_selective_suspend = true
+display_idle_seconds = 60
+sleep_idle_seconds = 180
+wifi_power_saving = 3

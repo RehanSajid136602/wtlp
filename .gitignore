@@ -1,0 +1,23 @@
+# Rust build artifacts
+/target/
+/ui/src-tauri/target/
+/ui/src-tauri/gen/
+
+# Frontend
+/ui/node_modules/
+/ui/dist/
+
+# Logs, snapshots & local temp files
+*.log
+*.log.*
+*.jsonl
+*.tmp
+*.bak
+*.zip
+wtlp-diag-*/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

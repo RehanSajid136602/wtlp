@@ -1,0 +1,34 @@
+[general]
+debounce_secs = 3
+low_battery_pct = 20
+
+[profiles.ac]
+cpu_min_pct = 5
+cpu_max_pct = 100
+cpu_epp = 25
+cpu_boost = "aggressive"
+pcie_aspm = "off"
+usb_suspend = false
+wifi_mode = "max_perf"
+
+[profiles.bat]
+cpu_min_pct = 5
+cpu_max_pct = 90
+cpu_epp = 75
+cpu_boost = "efficient"
+pcie_aspm = "max_savings"
+usb_suspend = true
+wifi_mode = "max_saving"
+
+[profiles.low_battery]
+cpu_min_pct = 5
+cpu_max_pct = 65
+cpu_epp = 90
+cpu_boost = "disabled"
+pcie_aspm = "max_savings"
+usb_suspend = true
+wifi_mode = "max_saving"
+
+[overrides]
+boost_apps = ["g++.exe", "cargo.exe", "rustc.exe", "cl.exe"]
+cooldown_secs = 10

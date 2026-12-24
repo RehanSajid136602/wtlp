@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WiX v4/v5 MSI manifest (build with: wix build installer\wtlp.wxs -o target\release\wtlp.msi) -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="wtlp Power Manager"
+           Manufacturer="wtlp contributors"
+           Version="0.1.0"
+           UpgradeCode="7B6C82D4-9E51-4A1D-A6E2-1F4D8C9B3E21"
+           Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of wtlp is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="wtlp">
+        <Component Id="WtlpCli" Guid="1A2B3C4D-5E6F-4A7B-8C9D-0E1F2A3B4C5D">
+          <File Id="WtlpExe" Source="..\target\release\wtlp.exe" KeyPath="yes" />
+          <Environment Id="PATH" Name="PATH" Value="[INSTALLFOLDER]" Permanent="no" Part="last" Action="set" System="yes" />
+        </Component>
+
+        <Component Id="WtlpService" Guid="2B3C4D5E-6F7A-4B8C-9D0E-1F2A3B4C5D6E">
+          <File Id="WtlpServiceExe" Source="..\target\release\wtlp-service.exe" KeyPath="yes" />
+          <ServiceInstall Id="InstallWtlpService"
+                          Name="wtlp"
+                          DisplayName="wtlp Power Management Service"
+                          Description="Event-driven Windows power management daemon mirroring Linux TLP."
+                          Type="ownProcess"
+                          Start="auto"
+                          ErrorControl="normal" />
+          <ServiceControl Id="ControlWtlpService"
+                          Name="wtlp"
+                          Start="install"
+                          Stop="both"
+                          Remove="uninstall"
+                          Wait="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <!-- Revert power scheme automatically on full uninstall -->
+    <CustomAction Id="RevertPowerScheme"
+                  FileRef="WtlpExe"
+                  ExeCommand="revert"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="RevertPowerScheme" Before="ControlWtlpService" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+
+    <Feature Id="MainFeature" Title="wtlp Power Manager" Level="1">
+      <ComponentRef Id="WtlpCli" />
+      <ComponentRef Id="WtlpService" />
+    </Feature>
+  </Package>
+</Wix>
